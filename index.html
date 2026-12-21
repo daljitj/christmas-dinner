@@ -259,8 +259,8 @@ footer.band{background:var(--panel);border-top:1px solid var(--line);color:var(-
    <h2 style="font-size:26px">Probe temperatures</h2>
    <table class="temps"><tbody>
     <tr><td>Turkey crown, breast</td><td>74°C</td></tr>
-    <tr><td>Lamb, medium-rare</td><td>63°C</td></tr>
-    <tr><td>Lamb, medium</td><td>71°C</td></tr>
+    <tr><td>Lamb, take out for medium-rare</td><td>53°C</td></tr>
+    <tr><td>Lamb, after resting</td><td>about 62°C</td></tr>
    </tbody></table>
    <p class="note">From the timetable. Probe the thickest part, away from the bone.</p>
   </div>
@@ -287,7 +287,7 @@ footer.band{background:var(--panel);border-top:1px solid var(--line);color:var(-
 </div>
 <div id="toasts" aria-live="assertive"></div>
 <footer class="band"><div class="wrap">
-The turkey is a 2.2kg crown, so its cooking time is not from the sheet: 1 h 54 min uses the British Turkey guide for crowns under 4kg (20 min per kg plus 70 min). That guide is for 190°C / 170°C fan; the timetable keeps your 160°C, so trust the probe. Times, temperatures, ovens and probe readings come from the Christmas Dinner Timetable sheet. Jobs marked <span class="src" style="margin:0">added</span> are not in the sheet and were filled in to make the day flow: oven preheats (20 min), searing the lamb (10 min before it goes in), resting until serving, and a 20:00 serving time. Change any of them to suit.
+The turkey is a 2.2kg crown, so its cooking time is not from the sheet: 1 h 54 min uses the British Turkey guide for crowns under 4kg (20 min per kg plus 70 min). That guide is for 190°C / 170°C fan; the timetable keeps your 160°C, so trust the probe. The lamb now follows the RecipeTin Eats roast leg recipe with your Mediterranean rub, timed for its 2.75-3kg bone-in leg, so its times are not from the sheet either. Times, temperatures, ovens and probe readings come from the Christmas Dinner Timetable sheet. Jobs marked <span class="src" style="margin:0">added</span> are not in the sheet and were filled in to make the day flow: oven preheats (20 min), searing the lamb (10 min before it goes in), resting until serving, and a 20:00 serving time. Change any of them to suit.
 </div></footer>
 
 <script>
@@ -311,17 +311,19 @@ const T=[
  ['mc','eve',null,'Mac and cheese','prep','Prep the butter chicken mac and cheese','Day before. Marked vegetarian in the sheet.',DOC],
  ['t1','16:00',null,'Turkey','prep','Turkey out of the fridge','',null],
  ['o1','17:11','17:31','Oven 1','oven','Preheat Oven 1 to 160°C','Ready for the turkey crown at 17:31.',null,1],
- ['l1','17:15',null,'Lamb','prep','Lamb out of the fridge','',null],
+ ['l1','17:10',null,'Lamb','prep','Lamb out of the fridge','At least 1 hour before roasting. Pat it dry.',null,1],
  ['t2','17:31','19:25','Turkey','oven','Turkey crown into Oven 1, 160°C','2.2kg crown, 1 h 54 min. Brush with butter before it goes in.',DOC,1],
  ['p1','18:10','18:55','Roast potatoes','prep','Prep the roast potatoes','',DOC],
  ['s1','18:15',null,"Shepherd's pie",'prep',"Shepherd's pie and mac and cheese out of the fridge",'',null],
  ['t3','18:31',null,'Turkey','oven','Brush the turkey with butter','1 hour in.',DOC],
  ['c1','18:30','19:15','Carrots and parsnips','prep','Prep the carrots and parsnips','',DOC],
- ['o2','18:35','18:55','Oven 2','oven','Preheat Oven 2 to 200°C','Ready for the potatoes at 18:55.',null,1],
+ ['o2','17:50','18:10','Oven 2','oven','Preheat Oven 2 to 240°C (220°C fan)','Ready for the lamb at 18:10.',null,1],
+ ['l2','18:05',null,'Lamb','prep','Rub the lamb and sit it on the garlic','Mediterranean paste, then the salt and pepper. Halved garlic heads and rosemary underneath.',DOC,1],
+ ['l5','18:30',null,'Lamb','oven','Turn Oven 2 down to 200°C (180°C fan)','20 minutes in. The lamb keeps roasting, and the oven is ready for the potatoes at 18:55.',DOC,1],
  ['t4','19:01',null,'Turkey','oven','Brush the turkey with butter and remove the bacon','1.5 hours in.',DOC],
  ['p2','18:55','19:55','Roast potatoes','oven','Roast potatoes into Oven 2, 200°C','',DOC],
- ['l2','18:55','19:05','Lamb','hob','Sear the lamb','The sheet says sear before it goes in; 10 minutes allowed.',DOC,1],
- ['l3','19:05','19:30','Lamb','oven','Lamb into Oven 1, 160°C','',DOC],
+ ['l6','18:55',null,'Lamb','oven','Start checking the lamb','45 minutes in. Take it out at 53°C for medium-rare.',DOC,1],
+ ['l3','18:10','19:30','Lamb','oven','Lamb into Oven 2, 240°C','Bone-in leg, 2.75-3kg. Turn down to 200°C after 20 minutes.',DOC,1],
  ['y1','19:10','19:25','Yorkshire puddings','prep','Prep the Yorkshire puddings','',BBC],
  ['c2','19:15','19:55','Carrots and parsnips','oven','Carrots and parsnips into Oven 2, 200°C','',DOC],
  ['s2','19:20','19:55',"Shepherd's pie",'oven',"Shepherd's pie into Oven 1, 160°C",'',DOC],
@@ -329,17 +331,18 @@ const T=[
  ['t5','19:25','20:00','Turkey','rest','Turkey out: probe, then rest','Breast 74°C. Rest until serving.',DOC],
  ['y2','19:25','19:55','Yorkshire puddings','oven','Yorkshire puddings into Oven 2, 200°C','',BBC],
  ['m2','19:25','19:55','Mac and cheese','oven','Mac and cheese into Oven 1, 160°C','',DOC],
- ['l4','19:30','20:00','Lamb','rest','Lamb out: probe, then rest','Medium-rare 63°C, medium 71°C. Rest until serving.',DOC],
+ ['l4','19:30','20:00','Lamb','rest','Lamb out: probe, then rest','Out at 53°C for medium-rare; it rises to about 62°C. Rest under foil.',DOC,1],
+ ['g1','19:35','19:45','Lamb gravy','hob','Make the lamb gravy in the tray','Flour into the fat, then the stock. Mash in the garlic, simmer and strain.',DOC,1],
  ['z1','19:55',null,'Everything','oven','Everything out of both ovens','Potatoes, carrots and parsnips, Yorkshires, pie, mac and cheese.',null],
  ['z2','20:00',null,'Everything','prep','Carve and serve','',null,1]
 ];
-const OVEN={t2:1,l3:1,s2:1,m2:1,o1:1,p2:2,c2:2,y2:2,o2:2};
+const OVEN={t2:1,l3:2,l5:2,l6:2,s2:1,m2:1,o1:1,p2:2,c2:2,y2:2,o2:2};
 const SNACKS=[['Italian hot chocolate','recipe','https://docs.google.com/document/d/1KTkJe8b9nnWnHGQZGaKE-dLznHqQYbZh8AAy93FJasE/edit?tab=t.rodzn3nv7m8t'],['Ham and cheese croquettes','store bought'],['Sausage rolls','store bought'],['Chicken samosas','store bought']];
 
 /* menu summary: dish, group, task id that sets its cooking window, where, temperature, extra note */
 const MENU=[
  ['Turkey crown, 2.2kg','Mains','t2',1,'160°C','Probe: breast 74°C'],
- ['Lamb','Mains','l3',1,'160°C','Probe: medium-rare 63°C, medium 71°C'],
+ ['Lamb leg','Mains','l3',2,'240°C, then 200°C','Out at 53°C for medium-rare'],
  ["Indian shepherd's pie",'Vegetarian mains','s2',1,'160°C','Prepped the day before',1],
  ['Butter chicken mac and cheese','Vegetarian mains','m2',1,'160°C','Prepped the day before',1],
  ['Roast potatoes','Sides','p2',2,'200°C','@p1'],
@@ -398,8 +401,8 @@ function render(){
 
  /* lanes grouped by where things cook */
  const t0=+timed[0].when-10*60000,t1=+S+10*60000,span=t1-t0,pct=x=>Math.min(100,Math.max(0,(x-t0)/span*100)).toFixed(2);
- const groups=[['Oven 1','160°C',t=>t.oven===1||(t.lane!=='hob'&&['Turkey','Lamb',"Shepherd's pie",'Mac and cheese'].includes(t.dish))],
-  ['Oven 2','200°C',t=>t.oven===2||['Roast potatoes','Carrots and parsnips','Yorkshire puddings'].includes(t.dish)],
+ const groups=[['Oven 1','160°C',t=>t.oven===1||(t.lane!=='hob'&&['Turkey',"Shepherd's pie",'Mac and cheese'].includes(t.dish))],
+  ['Oven 2','240°C, then 200°C',t=>t.oven===2||(t.lane!=='hob'&&['Lamb','Roast potatoes','Carrots and parsnips','Yorkshire puddings'].includes(t.dish))],
   ['Hob','',t=>t.lane==='hob']];
  const nowPct=now>=t0&&now<=t1?`<div class="lnow" style="left:${pct(now)}%"></div>`:'';
  let L='';groups.forEach(([g,temp,f])=>{
