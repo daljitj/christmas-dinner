@@ -92,7 +92,8 @@ footer a{color:var(--berry2)}
 .src{font-size:13px;color:var(--gold);font-weight:600;margin-left:6px;white-space:nowrap}
 .temps{width:100%;border-collapse:collapse;font-size:15px}
 .temps td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.temps td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.temps th{font-size:13px;font-weight:600;color:var(--mute);text-align:right;padding:0 0 6px 12px;border-bottom:1px solid var(--line)}
+.temps td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
 .snack{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);min-height:44px}
 .snack input{width:20px;height:20px;accent-color:var(--pine)}
 .snack.done span:first-of-type{text-decoration:line-through;opacity:.5}
@@ -144,7 +145,7 @@ footer a{color:var(--berry2)}
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0d211a;--ink:#eef2ec;--mute:#a3b8ae;--line:#25493c;--panel:#122b22;
 --berry:#0d211a;--berry2:#e2c06b;--pine:#5fb38c;--gold:#e2c06b;--oven:#d9667d;--hob:#5fb38c;--rest:#e2c06b;--prep:#6f877d;--sun:rgba(226,192,107,.13)}
 body{font-family:Manrope,system-ui,sans-serif;background:var(--bg)}
-h1,h2,.big,.task time,.kmwhen,.kmtitle,.mc .tm,.kmthen b,.kmtop .clk,.temps td:last-child{font-family:Fraunces,Georgia,serif;font-weight:400}
+h1,h2,.big,.task time,.kmwhen,.kmtitle,.mc .tm,.kmthen b,.kmtop .clk,.temps td:not(:first-child){font-family:Fraunces,Georgia,serif;font-weight:400}
 .task.untimed time{font-family:Manrope,system-ui,sans-serif;font-weight:600;font-size:15px;color:var(--mute);padding-top:3px}
 header.band{background:radial-gradient(ellipse at 50% 0%,#1c4234 0%,#0d211a 72%);border-bottom:1px solid var(--line);color:var(--ink);text-align:center}
 header svg.snow{display:none}
@@ -257,12 +258,13 @@ footer.band{background:var(--panel);border-top:1px solid var(--line);color:var(-
   </div>
   <div class="card">
    <h2 style="font-size:26px">Probe temperatures</h2>
-   <table class="temps"><tbody>
-    <tr><td>Turkey crown, breast</td><td>74°C</td></tr>
-    <tr><td>Lamb, take out for medium-rare</td><td>53°C</td></tr>
-    <tr><td>Lamb, after resting</td><td>about 62°C</td></tr>
+   <table class="temps"><thead><tr><th></th><th>Take out at</th><th>After resting</th></tr></thead><tbody>
+    <tr><td>Turkey crown, breast</td><td>74°C</td><td></td></tr>
+    <tr><td>Lamb, medium-rare</td><td>46–54°C</td><td>56°C</td></tr>
+    <tr><td>Lamb, medium</td><td>50–58°C</td><td>60°C</td></tr>
+    <tr><td>Lamb, well done</td><td>61–69°C</td><td>71°C</td></tr>
    </tbody></table>
-   <p class="note">From the timetable. Probe the thickest part, away from the bone.</p>
+   <p class="note">Probe the thickest part, away from the bone. Lamb ranges are from the <a href="https://thermapen.co.uk/content/115-lamb-cooking-temperature-guide">Thermapen lamb guide</a>; a leg can rise a lot as it rests, so take it out at the lower end. The lamb recipe takes medium-rare out at 53°C.</p>
   </div>
   <div class="card">
    <h2 style="font-size:26px">Snacks through the day</h2>
@@ -318,7 +320,7 @@ const T=[
  ['t3','18:31',null,'Turkey','oven','Brush the turkey with butter','1 hour in.',DOC],
  ['c1','18:30','19:15','Carrots and parsnips','prep','Prep the carrots and parsnips','',DOC],
  ['o2','17:50','18:10','Oven 2','oven','Preheat Oven 2 to 240°C (220°C fan)','Ready for the lamb at 18:10.',null,1],
- ['l2','18:05',null,'Lamb','prep','Rub the lamb and sit it on the garlic','Mediterranean paste, then the salt and pepper. Halved garlic heads and rosemary underneath.',DOC,1],
+ ['l2','18:05',null,'Lamb','prep','Rub the lamb and sit it on the garlic','Optional: stud it first with garlic slivers and small rosemary sprigs pushed into small slits. Then the Mediterranean paste, salt and pepper, with the halved garlic heads and rosemary underneath.',DOC,1],
  ['l5','18:30',null,'Lamb','oven','Turn Oven 2 down to 200°C (180°C fan)','20 minutes in. The lamb keeps roasting, and the oven is ready for the potatoes at 18:55.',DOC,1],
  ['t4','19:01',null,'Turkey','oven','Brush the turkey with butter and remove the bacon','1.5 hours in.',DOC],
  ['p2','18:55','19:55','Roast potatoes','oven','Roast potatoes into Oven 2, 200°C','',DOC],
