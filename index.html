@@ -329,19 +329,20 @@ const T=[
  ['p2','19:30','19:55','Roast potatoes','air','Roast potatoes into the air fryer, 190°C','Split across both baskets. Toss in the garlic and rosemary when they come out.',DOC,1],
  ['l6','18:55',null,'Lamb','oven','Start checking the lamb','45 minutes in. Take it out at 53°C for medium-rare.',DOC,1],
  ['l3','18:10','19:30','Lamb','oven','Lamb into Oven 2, 240°C','Bone-in leg, 2.75-3kg. Turn down to 200°C after 20 minutes.',DOC,1],
- ['y1','19:10','19:25','Yorkshire puddings','prep','Prep the Yorkshire puddings','',BBC],
+ ['y1','19:10','19:20','Yorkshire puddings','prep','Make the Yorkshire batter','',BBC],
+ ['y0','19:20','19:30','Yorkshire puddings','oven','Heat the oil in the Yorkshire tin in Oven 2','About 10 minutes, until smoking hot.',BBC,1],
  ['c2','19:15','19:55','Carrots and parsnips','oven','Carrots and parsnips into Oven 2, 200°C','',DOC],
  ['s2','19:20','19:55',"Shepherd's pie",'oven',"Shepherd's pie into Oven 1, 160°C",'',DOC],
  ['k1','19:20',null,'Cabbage','hob','Saute the cabbage','Medium-high heat on the hob.',DOC],
  ['t5','19:25','20:00','Turkey','rest','Turkey out: probe, then rest','Breast 74°C. Rest until serving.',DOC],
- ['y2','19:25','19:55','Yorkshire puddings','oven','Yorkshire puddings into Oven 2, 200°C','',BBC],
+ ['y2','19:30','20:00','Yorkshire puddings','oven','Yorkshire puddings into Oven 2, 200°C','Straight after the lamb comes out. Keep the oven door shut until they are done.',BBC,1],
  ['m2','19:25','19:55','Mac and cheese','oven','Mac and cheese into Oven 1, 160°C','',DOC],
  ['l4','19:30','20:00','Lamb','rest','Lamb out: probe, then rest','Out at 53°C for medium-rare; it rises to about 62°C. Rest under foil.',DOC,1],
  ['g1','19:35','19:45','Lamb gravy','hob','Make the lamb gravy in the tray','Flour into the fat, then the stock. Mash in the garlic, simmer and strain.',DOC,1],
- ['z1','19:55',null,'Everything','oven','Everything out of the ovens and air fryer','Carrots and parsnips, Yorkshires, pie, mac and cheese, and the potatoes from the air fryer.',null],
+ ['z1','19:55',null,'Everything','oven','Everything out of the ovens and air fryer','Carrots and parsnips, pie, mac and cheese, and the potatoes from the air fryer. The Yorkshires stay in until 20:00.',null],
  ['z2','20:00',null,'Everything','prep','Carve and serve','',null,1]
 ];
-const OVEN={t2:1,l3:2,l5:2,l6:2,s2:1,m2:1,o1:1,c2:2,y2:2,o2:2};
+const OVEN={y0:2,t2:1,l3:2,l5:2,l6:2,s2:1,m2:1,o1:1,c2:2,y2:2,o2:2};
 const SNACKS=[['Cheese board','store bought'],['Charcuterie','store bought'],['Veg spring rolls','store bought'],['Veg tacos','store bought'],['Crispy prawn pops','store bought'],['Smoky sausage hash browns','store bought'],['Prawn toast','store bought']];
 
 /* menu summary: dish, group, task id that sets its cooking window, where, temperature, extra note */
