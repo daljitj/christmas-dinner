@@ -62,7 +62,7 @@ h2{font-size:32px;margin-bottom:6px}
 .task.now::before{content:"";position:absolute;left:-10px;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--gold)}
 .nowline{height:0;border-top:2px dashed var(--gold);margin:6px 0;position:relative}
 .nowline span{position:absolute;right:0;top:-12px;background:var(--bg);color:var(--gold);font-size:13px;font-weight:700;padding:0 6px}
-aside .card{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:22px;background:var(--panel)}
+aside .card,.tools .card{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:22px;background:var(--panel)}
 .lanes{position:relative}
 .lrow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;min-height:30px;font-size:13px}
 .ltrack{position:relative;height:22px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:6px}
@@ -181,7 +181,7 @@ h1{font-size:clamp(38px,5.4vw,58px);max-width:16ch;margin-inline:auto}
 .src{color:#e2c06b}
 .task a,.snack a,.card a,footer a{color:#e2c06b}
 .nowline{border-top-color:#e2c06b}.nowline span{background:var(--bg);color:#e2c06b}
-aside .card{background:transparent;border:1px solid var(--line);border-radius:20px}
+aside .card,.tools .card{background:transparent;border:1px solid var(--line);border-radius:20px}
 .ltrack{background:#17352a;border-radius:99px}
 .bar{border-radius:99px}
 .lnow{background:#ffffff}
@@ -195,7 +195,7 @@ aside .card{background:transparent;border:1px solid var(--line);border-radius:20
 .toast{background:#17352a;border-left-color:#e2c06b}
 .toast .btn{background:#e2c06b;color:#0d211a}
 footer.band{background:var(--panel);border-top:1px solid var(--line);color:var(--mute)}
-.tools{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 clamp(24px,4vw,48px);align-items:start;margin-bottom:clamp(8px,2vw,24px)}
+.tools{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px clamp(24px,4vw,48px);align-items:start;margin-bottom:clamp(8px,2vw,24px)}
 @media(max-width:900px){.tools{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
