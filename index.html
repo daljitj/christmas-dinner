@@ -302,6 +302,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LANE={oven:'var(--oven)',hob:'var(--hob)',rest:'var(--rest)',prep:'var(--prep)',air:'var(--air)'};
 const DOC='https://docs.google.com/document/d/1KTkJe8b9nnWnHGQZGaKE-dLznHqQYbZh8AAy93FJasE/edit?usp=drivesdk';
+/* each dish's own tab in the family recipe doc */
+const TAB={'Turkey':'t.0','Lamb':'t.39j956o5yv93','Lamb gravy':'t.39j956o5yv93','Roast potatoes':'t.b8s6kb4115ec','Carrots and parsnips':'t.3bh614347m94','Cabbage':'t.4mfdjlrjv9lv','Mac and cheese':'t.jyewxr9wz30e',"Shepherd's pie":'t.ldsalboxxu7c'};
+const recipeUrl=(rec,dish)=>rec===DOC&&TAB[dish]?`https://docs.google.com/document/d/1KTkJe8b9nnWnHGQZGaKE-dLznHqQYbZh8AAy93FJasE/edit?tab=${TAB[dish]}`:rec;
 const BBC='https://www.bbc.co.uk/food/recipes/yorkshire_pudding_69240';
 const BASE=20*60; /* the sheet's plan assumes food on the table at 20:00 */
 
@@ -370,7 +373,7 @@ let mode='live',pracT=null;
 function build(){
  const S=serveAt(),shift=mins(st.time)-BASE,day=new Date(S);day.setHours(0,0,0,0);
  const at=(s,id)=>new Date(+day+(mins(s)+shift+(st.off[id]||0))*60000);
- const tasks=T.map(([id,t,e,dish,lane,title,d,rec,added])=>{
+ const tasks=T.map(([id,t,e,dish,lane,title,d,rec0,added])=>{const rec=recipeUrl(rec0,dish);
   if(t==='eve')return {id,eve:1,dish,lane,title,d,rec,added};
   const when=at(t,id),end=e?at(e,id):when;return {id,when,end,dish,lane,title,d,rec,added,oven:OVEN[id]}});
  const timed=tasks.filter(t=>!t.eve).sort((a,b)=>a.when-b.when||a.id.localeCompare(b.id));
