@@ -195,6 +195,8 @@ aside .card{background:transparent;border:1px solid var(--line);border-radius:20
 .toast{background:#17352a;border-left-color:#e2c06b}
 .toast .btn{background:#e2c06b;color:#0d211a}
 footer.band{background:var(--panel);border-top:1px solid var(--line);color:var(--mute)}
+.tools{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 clamp(24px,4vw,48px);align-items:start;margin-bottom:clamp(8px,2vw,24px)}
+@media(max-width:900px){.tools{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -242,13 +244,7 @@ footer.band{background:var(--panel);border-top:1px solid var(--line);color:var(-
 </section>
 
 <main class="band">
-<div class="wrap main">
- <section>
-  <h2>The run-sheet</h2>
-  <p class="lead" id="lead"></p>
-  <div id="sched"></div>
- </section>
- <aside>
+<div class="wrap tools">
   <div class="card">
    <h2 style="font-size:26px">Ovens, air fryer and hob</h2>
    <p class="lead" style="margin-bottom:4px">What is cooking where, through the afternoon.</p>
@@ -266,6 +262,14 @@ footer.band{background:var(--panel);border-top:1px solid var(--line);color:var(-
    </tbody></table>
    <p class="note">Probe the thickest part, away from the bone. Lamb ranges are from the <a href="https://thermapen.co.uk/content/115-lamb-cooking-temperature-guide">Thermapen lamb guide</a>; a leg can rise a lot as it rests, so take it out at the lower end. The lamb recipe takes medium-rare out at 53°C.</p>
   </div>
+</div>
+<div class="wrap main">
+ <section>
+  <h2>The run-sheet</h2>
+  <p class="lead" id="lead"></p>
+  <div id="sched"></div>
+ </section>
+ <aside>
   <div class="card">
    <h2 style="font-size:26px">Snacks through the day</h2>
    <div id="snacks"></div>
